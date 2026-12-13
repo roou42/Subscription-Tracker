@@ -1,0 +1,10 @@
+# Files NOT uploaded to App Engine. client/dist (the built React app) IS uploaded on purpose.
+.gcloudignore
+.git
+.gitignore
+node_modules/
+client/node_modules/
+server/node_modules/
+server/.env
+database/
+*.zip
