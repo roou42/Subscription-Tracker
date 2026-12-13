@@ -1,10 +1,6 @@
--- Subscription Tracker: MySQL schema
--- Run with:  mysql -u root -p < database/schema.sql
-
 CREATE DATABASE IF NOT EXISTS subscription_tracker;
 USE subscription_tracker;
 
--- Drop in dependency order so the script can be re-run
 DROP TABLE IF EXISTS payments;
 DROP TABLE IF EXISTS subscriptions;
 DROP TABLE IF EXISTS payment_methods;
@@ -28,7 +24,7 @@ CREATE TABLE categories (
 CREATE TABLE billing_cycles (
   cycle_id        INT AUTO_INCREMENT PRIMARY KEY,
   name            VARCHAR(30) NOT NULL UNIQUE,
-  months_interval TINYINT NOT NULL            -- 1 = monthly, 12 = yearly
+  months_interval TINYINT NOT NULL            
 ) ENGINE=InnoDB;
 
 CREATE TABLE payment_methods (
@@ -52,7 +48,7 @@ CREATE TABLE subscriptions (
   next_renewal_date DATE NOT NULL,
   status            ENUM('active','paused','cancelled') NOT NULL DEFAULT 'active',
   notes             VARCHAR(255),
-  version           INT NOT NULL DEFAULT 1,   -- optimistic-locking counter, +1 on every change
+  version           INT NOT NULL DEFAULT 1,   
   FOREIGN KEY (user_id)     REFERENCES users(user_id)             ON DELETE CASCADE,
   FOREIGN KEY (category_id) REFERENCES categories(category_id),
   FOREIGN KEY (cycle_id)    REFERENCES billing_cycles(cycle_id),
@@ -66,5 +62,4 @@ CREATE TABLE payments (
   amount          DECIMAL(8,2) NOT NULL,
   paid_on         DATE NOT NULL,
   FOREIGN KEY (subscription_id) REFERENCES subscriptions(subscription_id) ON DELETE CASCADE
-  -- (MySQL creates the index on subscription_id that this foreign key needs)
 ) ENGINE=InnoDB;
